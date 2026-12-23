@@ -1,11 +1,15 @@
-name: Auto Post 3 YouTube Shorts Daily
+name: Auto Post 6 Animated Bangla Horror Stories Daily
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 8 * * *'
-    - cron: '0 13 * * *'
-    - cron: '0 17 * * *'
+    # বাংলাদেশ সময় অনুযায়ী দিনে ৬ বার: সকাল ৯টা, দুপুর ১২টা, বিকেল ৩টা, সন্ধ্যা ৬টা, রাত ৯টা এবং রাত ১২টা
+    - cron: '0 3 * * *'
+    - cron: '0 6 * * *'
+    - cron: '0 9 * * *'
+    - cron: '0 12 * * *'
+    - cron: '0 15 * * *'
+    - cron: '0 18 * * *'
 
 jobs:
   build-and-post:
@@ -20,15 +24,16 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install FFmpeg and Fonts
+      - name: Install FFmpeg and Bengali Fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-bengali fontconfig
+          fc-cache -fv
 
       - name: Install Dependencies
         run: pip install -r requirements.txt
 
-      - name: Run YouTube Shorts Generator
+      - name: Run Animated Horror Generator
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
