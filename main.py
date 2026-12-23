@@ -228,3 +228,29 @@ def upload_to_youtube(video_path, title, description):
         },
         "status": {
             "privacyStatus": "public",
+            "selfDeclaredMadeForKids": False
+        }
+    }
+    media = MediaFileUpload(video_path, chunksize=-1, resumable=True, mimetype="video/mp4")
+    request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+    response = request.execute()
+    print("Animated Horror Video Published! Video ID:", response.get("id"))
+
+async def main():
+    print("1. Generating Bangla Horror & Astagfirullah Story...")
+    data = generate_horror_islamic_story()
+    print("Title:", data["title"])
+
+    print("2. Generating Bengali Voice + Horror Wind/Drone SFX...")
+    duration = await generate_voice_and_horror_sfx(data["script"])
+
+    print("3. Rendering Custom 2D Walking Character Animation...")
+    render_animated_video(data["script"], duration)
+
+    print("4. Uploading to YouTube...")
+    upload_to_youtube("animated_horror.mp4", data["title"], data["description"])
+
+if __name__ == "__main__":
+    asyncio.run(main())
+
+    
