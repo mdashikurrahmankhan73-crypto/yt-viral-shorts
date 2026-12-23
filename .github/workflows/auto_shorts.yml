@@ -27,7 +27,7 @@ jobs:
       - name: Install FFmpeg and Bengali Fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-bengali fontconfig
+          sudo apt-get install -y ffmpeg fonts-noto-core fonts-lohit-beng-bengali fontconfig
           fc-cache -fv
 
       - name: Install Dependencies
